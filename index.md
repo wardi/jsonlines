@@ -14,6 +14,7 @@ subtitle: Documentation for the JSON Lines text file format
 <p>
  The JSON Lines format has three requirements:
 </p>
+<section class="requirement">
 <h3>
  <a name="utf-8-encoding" class="anchor" href="#utf-8-encoding" id="utf-8-encoding"></a>
  1. UTF-8 Encoding
@@ -32,6 +33,8 @@ subtitle: Documentation for the JSON Lines text file format
   Like the JSON standard <a href="https://datatracker.ietf.org/doc/html/rfc8259#section-8.1">
   a byte order mark (U+FEFF) must NOT be included</a>.
 </p>
+</section>
+<section class="requirement">
 <h3>
  <a name="each-line-is-a-valid-json-value" class="anchor" href="#each-line-is-a-valid-json-value" id="each-line-is-a-valid-json-value"></a>
  2. Each Line is a Valid JSON Value
@@ -43,6 +46,8 @@ subtitle: Documentation for the JSON Lines text file format
 <p>
  See <a href="https://json.org/">json.org</a> for a definition of JSON values.
 </p>
+</section>
+<section class="requirement">
 <h3>
  <a name="line-terminator-is-n" class="anchor" href="#line-terminator-is-n" id="line-terminator-is-n"></a>
  3. Line Terminator is <code>'\n'</code>
@@ -57,6 +62,7 @@ subtitle: Documentation for the JSON Lines text file format
  concatenating JSON Lines files easier. If a line terminator follows the last JSON value
  in a file, it must be the last byte in the file.
 </p>
+</section>
 <h3>
  <a name="conventions" class="anchor" href="#conventions" id="conventions"></a>
  Conventions
