@@ -13,7 +13,16 @@ title: Examples
 <span class="p">[</span><span class="s2">"Deloise"</span><span class="p">,</span> <span class="s2">"2012A"</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="kc">true</span><span class="p">]</span> 
 </pre></div>
 
-<p>CSV seems so easy that many programmers have written code to generate it themselves, and almost every implementation is different. Handling broken CSV files is a common and frustrating task. CSV has no standard encoding, no standard column separator and multiple character escaping standards. String is the only type supported for cell values, so some programs attempt to guess the correct types.</p>
+CSV looks simple enough that many applications generate it with hand-written code rather than a proper
+library. As a result, files often deviate from RFC 4180. Problems include incorrect quote escaping,
+mishandled newlines inside quoted fields, and inconsistent delimiters (semicolons and tabs are common,
+partly because some locales use the comma as a decimal mark). Parsing malformed CSV is a
+frequent and often frustrating task.
+
+Also there is no reliable way to declare a CSV file's character encoding, and the format has no type system:
+every cell is just text, and an empty cell cannot be distinguished from a missing value. Consumers must
+guess both the encoding and the intended data types, and the guesses can fail silently, for example by
+garbling non-ASCII characters or dropping leading zeros from identifiers.
 
 <p>JSON Lines handles tabular data cleanly and without ambiguity. Cells may use the standard JSON types.</p>
 
