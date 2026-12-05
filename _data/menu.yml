@@ -7,5 +7,6 @@ items:
     url: '/validator/'
   - label: 'On the web'
     url: '/on_the_web/'
-  - label: '<b>↗</b> json.org'
+  - label: 'json.org'
     url: 'https://json.org'
+    external: true

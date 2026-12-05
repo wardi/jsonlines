@@ -5,7 +5,7 @@
       {%- if item.url == page.url -%}
       {{ item.label }}
       {%- else -%}
-      <a href="{{ item.url }}">{{ item.label }}</a>
+      <a href="{{ item.url }}">{{ item.label }}{% if item.external %} <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span>{% endif %}</a>
       {%- endif -%}
     </li>
     {% endfor -%}
