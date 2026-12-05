@@ -4,8 +4,8 @@
   <meta charset='utf-8'>
   <meta http-equiv="X-UA-Compatible" content="chrome=1">
   <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Chivo:900">
-  <link rel="stylesheet" type="text/css" href="/stylesheets/stylesheet.css?v=6824660b477d3bde" media="screen">
-  <link rel="stylesheet" type="text/css" href="/stylesheets/pygment_trac.css?v=f712dfa2bb6a0f3a" media="screen">
+  <link rel="stylesheet" type="text/css" href="/stylesheets/stylesheet.css?v=e7b20a9215c4e84a" media="screen">
+  <link rel="stylesheet" type="text/css" href="/stylesheets/pygment_trac.css?v=89e7c8b71be40670" media="screen">
   <link rel="stylesheet" type="text/css" href="/stylesheets/print.css?v=7f9b83743c9c901c" media="print">
   <!--[if lt IE 9]>
   <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
@@ -32,15 +32,14 @@
 
         <hr>
         <section id="main_content">
-          <h3>
-<a name="better-than-csv" class="anchor" href="#better-than-csv"><span class="octicon octicon-link"></span></a>Better than CSV</h3>
+          <h3 id="better-than-csv">Better than CSV</h3>
 
-<div class="highlight"><pre><span class="p">[</span><span class="s2">"Name"</span><span class="p">,</span> <span class="s2">"Session"</span><span class="p">,</span> <span class="s2">"Score"</span><span class="p">,</span> <span class="s2">"Completed"</span><span class="p">]</span>
-<span class="p">[</span><span class="s2">"Gilbert"</span><span class="p">,</span> <span class="s2">"2013"</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="kc">true</span><span class="p">]</span>
-<span class="p">[</span><span class="s2">"Alexa"</span><span class="p">,</span> <span class="s2">"2013"</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="kc">true</span><span class="p">]</span>
-<span class="p">[</span><span class="s2">"May"</span><span class="p">,</span> <span class="s2">"2012B"</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="kc">false</span><span class="p">]</span>
-<span class="p">[</span><span class="s2">"Deloise"</span><span class="p">,</span> <span class="s2">"2012A"</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="kc">true</span><span class="p">]</span> 
-</pre></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="s2">"Name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Session"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Score"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Completed"</span><span class="p">]</span><span class="w">
+</span><span class="p">[</span><span class="s2">"Gilbert"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2013"</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span><span class="w">
+</span><span class="p">[</span><span class="s2">"Alexa"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2013"</span><span class="p">,</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span><span class="w">
+</span><span class="p">[</span><span class="s2">"May"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2012B"</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">]</span><span class="w">
+</span><span class="p">[</span><span class="s2">"Deloise"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2012A"</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">]</span><span class="w">
+</span></code></pre></div></div>
 
 <p>CSV looks simple enough that many applications generate it with hand-written code rather than a proper
 library. As a result, files often deviate from RFC 4180. Problems include incorrect quote escaping,
@@ -57,68 +56,66 @@ garbling non-ASCII characters or dropping leading zeros from identifiers.</p>
 
 <p>The biggest missing piece is an import/export filter for popular spreadsheet programs so that non-programmers can use this format.</p>
 
-<h3>
-<a name="self-describing" class="anchor" href="#self-describing"><span class="octicon octicon-link"></span></a>Self-describing data</h3>
+<h3 id="self-describing">Self-describing data</h3>
 
-<div class="highlight"><pre><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Gilbert"</span><span class="p">,</span> <span class="nt">"session"</span><span class="p">:</span> <span class="s2">"2013"</span><span class="p">,</span> <span class="nt">"score"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="nt">"completed"</span><span class="p">:</span> <span class="kc">true</span><span class="p">}</span>
-<span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Alexa"</span><span class="p">,</span> <span class="nt">"session"</span><span class="p">:</span> <span class="s2">"2013"</span><span class="p">,</span> <span class="nt">"score"</span><span class="p">:</span> <span class="mi">29</span><span class="p">,</span> <span class="nt">"completed"</span><span class="p">:</span> <span class="kc">true</span><span class="p">}</span>
-<span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"May"</span><span class="p">,</span> <span class="nt">"session"</span><span class="p">:</span> <span class="s2">"2012B"</span><span class="p">,</span> <span class="nt">"score"</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="nt">"completed"</span><span class="p">:</span> <span class="kc">false</span><span class="p">}</span>
-<span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Deloise"</span><span class="p">,</span> <span class="nt">"session"</span><span class="p">:</span> <span class="s2">"2012A"</span><span class="p">,</span> <span class="nt">"score"</span><span class="p">:</span> <span class="mi">19</span><span class="p">,</span> <span class="nt">"completed"</span><span class="p">:</span> <span class="kc">true</span><span class="p">}</span> 
-</pre></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gilbert"</span><span class="p">,</span><span class="w"> </span><span class="nl">"session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2013"</span><span class="p">,</span><span class="w"> </span><span class="nl">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="nl">"completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="w">
+</span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alexa"</span><span class="p">,</span><span class="w"> </span><span class="nl">"session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2013"</span><span class="p">,</span><span class="w"> </span><span class="nl">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="nl">"completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="w">
+</span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"May"</span><span class="p">,</span><span class="w"> </span><span class="nl">"session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012B"</span><span class="p">,</span><span class="w"> </span><span class="nl">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="nl">"completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span><span class="w">
+</span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Deloise"</span><span class="p">,</span><span class="w"> </span><span class="nl">"session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012A"</span><span class="p">,</span><span class="w"> </span><span class="nl">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="nl">"completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
 
-<p>JSON Lines enables applications to read objects line-by-line, with each line fully describing a JSON object.  The example above contains the same data as the <a href="#better-than-csv">tabular example</a> above, but allows applications to split files on newline boundaries for parallel loading, and eliminates any ambiguity if fields are omitted or re-ordered.</p>
+<p>JSON Lines enables applications to read objects line-by-line, with each line fully describing a JSON object. The example above contains the same data as the <a href="#better-than-csv">tabular example</a> above, but allows applications to split files on newline boundaries for parallel loading, and eliminates any ambiguity if fields are omitted or re-ordered.</p>
 
-<h3>
-<a name="easy-nested-data" class="anchor" href="#easy-nested-data"><span class="octicon octicon-link"></span></a>Easy Nested Data</h3>
+<h3 id="easy-nested-data">Easy Nested Data</h3>
 
-<div class="highlight"><pre><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Gilbert"</span><span class="p">,</span> <span class="nt">"wins"</span><span class="p">:</span> <span class="p">[[</span><span class="s2">"straight"</span><span class="p">,</span> <span class="s2">"7♣"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"one pair"</span><span class="p">,</span> <span class="s2">"10♥"</span><span class="p">]]}</span>
-<span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Alexa"</span><span class="p">,</span> <span class="nt">"wins"</span><span class="p">:</span> <span class="p">[[</span><span class="s2">"two pair"</span><span class="p">,</span> <span class="s2">"4♠"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"two pair"</span><span class="p">,</span> <span class="s2">"9♠"</span><span class="p">]]}</span>
-<span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"May"</span><span class="p">,</span> <span class="nt">"wins"</span><span class="p">:</span> <span class="p">[]}</span>
-<span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Deloise"</span><span class="p">,</span> <span class="nt">"wins"</span><span class="p">:</span> <span class="p">[[</span><span class="s2">"three of a kind"</span><span class="p">,</span> <span class="s2">"5♣"</span><span class="p">]]}</span>
-</pre></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gilbert"</span><span class="p">,</span><span class="w"> </span><span class="nl">"wins"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="s2">"straight"</span><span class="p">,</span><span class="w"> </span><span class="s2">"7♣"</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s2">"one pair"</span><span class="p">,</span><span class="w"> </span><span class="s2">"10♥"</span><span class="p">]]}</span><span class="w">
+</span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alexa"</span><span class="p">,</span><span class="w"> </span><span class="nl">"wins"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="s2">"two pair"</span><span class="p">,</span><span class="w"> </span><span class="s2">"4♠"</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s2">"two pair"</span><span class="p">,</span><span class="w"> </span><span class="s2">"9♠"</span><span class="p">]]}</span><span class="w">
+</span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"May"</span><span class="p">,</span><span class="w"> </span><span class="nl">"wins"</span><span class="p">:</span><span class="w"> </span><span class="p">[]}</span><span class="w">
+</span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Deloise"</span><span class="p">,</span><span class="w"> </span><span class="nl">"wins"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="s2">"three of a kind"</span><span class="p">,</span><span class="w"> </span><span class="s2">"5♣"</span><span class="p">]]}</span><span class="w">
+</span></code></pre></div></div>
 
-<p>JSON Lines' biggest strength is in handling lots of similar nested data structures. One <code>.jsonl</code> file is easier to work with than a directory full of XML files.</p>
+<p>JSON Lines’ biggest strength is in handling lots of similar nested data structures. One <code class="language-plaintext highlighter-rouge">.jsonl</code> file is easier to work with than a directory full of XML files.</p>
 
-<p>If you have large nested structures then reading the JSON Lines text directly isn't recommended. Use the "jq" tool to make viewing large structures easier:</p>
+<p>If you have large nested structures then reading the JSON Lines text directly isn’t recommended. Use the “jq” tool to make viewing large structures easier:</p>
 
-<div class="highlight"><pre>grep pair winning_hands.jsonl | jq .
-</pre></div>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>grep pair winning_hands.jsonl | jq .
+</code></pre></div></div>
 
-<div class="highlight"><pre><span class="p">{</span>
-  <span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Gilbert"</span><span class="p">,</span> 
-  <span class="nt">"wins"</span><span class="p">:</span> <span class="p">[</span>
-    <span class="p">[</span>
-      <span class="s2">"straight"</span><span class="p">,</span> 
-      <span class="s2">"7♣"</span>
-    <span class="p">],</span> 
-    <span class="p">[</span>
-      <span class="s2">"one pair"</span><span class="p">,</span> 
-      <span class="s2">"10♥"</span>
-    <span class="p">]</span>
-  <span class="p">]</span>
-<span class="p">}</span>
-<span class="p">{</span>
-  <span class="nt">"name"</span><span class="p">:</span> <span class="s2">"Alexa"</span><span class="p">,</span> 
-  <span class="nt">"wins"</span><span class="p">:</span> <span class="p">[</span>
-    <span class="p">[</span>
-      <span class="s2">"two pair"</span><span class="p">,</span> 
-      <span class="s2">"4♠"</span>
-    <span class="p">],</span> 
-    <span class="p">[</span>
-      <span class="s2">"two pair"</span><span class="p">,</span> 
-      <span class="s2">"9♠"</span>
-    <span class="p">]</span>
-  <span class="p">]</span>
-<span class="p">}</span>
-</pre></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gilbert"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"wins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"straight"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"7♣"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"one pair"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"10♥"</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alexa"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"wins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"two pair"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"4♠"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"two pair"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"9♠"</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
 <hr />
-
 </section>
         <footer>
 <a href="https://github.com/wardi/jsonlines/issues">Report a bug or make a suggestion</a> •
 Tactile theme by <a href="https://twitter.com/jasonlong">Jason Long</a> • This page is maintained by <a href="https://excess.org">Ian Ward</a>.
 <br>
-Generated by <a href="https://jekyllrb.com/">Jekyll</a> on 2026-12-05 21:42:48 UTC
+Generated by <a href="https://jekyllrb.com/">Jekyll</a> on 2026-12-05 21:58:26 UTC
 </footer>
 
     </div>

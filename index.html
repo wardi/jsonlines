@@ -4,8 +4,8 @@
   <meta charset='utf-8'>
   <meta http-equiv="X-UA-Compatible" content="chrome=1">
   <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Chivo:900">
-  <link rel="stylesheet" type="text/css" href="/stylesheets/stylesheet.css?v=6824660b477d3bde" media="screen">
-  <link rel="stylesheet" type="text/css" href="/stylesheets/pygment_trac.css?v=f712dfa2bb6a0f3a" media="screen">
+  <link rel="stylesheet" type="text/css" href="/stylesheets/stylesheet.css?v=e7b20a9215c4e84a" media="screen">
+  <link rel="stylesheet" type="text/css" href="/stylesheets/pygment_trac.css?v=89e7c8b71be40670" media="screen">
   <link rel="stylesheet" type="text/css" href="/stylesheets/print.css?v=7f9b83743c9c901c" media="print">
   <!--[if lt IE 9]>
   <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
@@ -32,84 +32,73 @@
 
         <hr>
         <section id="main_content">
-          <p>
- This page describes the JSON Lines text format, also called newline-delimited JSON.
- JSON Lines is a convenient format for storing structured data that may be processed
- one record at a time. It works well with unix-style text processing tools and shell
- pipelines. It's a great format for log files. It's also a flexible format for passing
- messages between cooperating processes.
-</p>
-<p>
- The JSON Lines format has three requirements:
-</p>
-<h3>
- <a name="utf-8-encoding" class="anchor" href="#utf-8-encoding" id="utf-8-encoding"></a>
- 1. UTF-8 Encoding
-</h3>
-<p>
- JSON allows encoding Unicode strings with only ASCII escape sequences, however those
- escapes will be hard to read when viewed in a text editor. The author of the JSON Lines
- file may choose to escape characters to work with plain ASCII files.
-</p>
-<p>
- Encodings other than UTF-8 are very unlikely to be valid when decoded as UTF-8 so the chance
- of <a href="https://en.wikipedia.org/wiki/Mojibake">accidentally misinterpreting characters</a>
- in JSON Lines files is low.
-</p>
-<p>
-  Like the JSON standard <a href="https://datatracker.ietf.org/doc/html/rfc8259#section-8.1">
-  a byte order mark (U+FEFF) must NOT be included</a>.
-</p>
-<h3>
- <a name="each-line-is-a-valid-json-value" class="anchor" href="#each-line-is-a-valid-json-value" id="each-line-is-a-valid-json-value"></a>
- 2. Each Line is a Valid JSON Value
-</h3>
-<p>
- The most common values will be objects or arrays, but any JSON value is permitted.
- e.g. <code>null</code> is a valid value but a blank line is not.
-</p>
-<p>
- See <a href="https://json.org/">json.org</a> for a definition of JSON values.
-</p>
-<h3>
- <a name="line-terminator-is-n" class="anchor" href="#line-terminator-is-n" id="line-terminator-is-n"></a>
- 3. Line Terminator is <code>'\n'</code>
-</h3>
-<p>
- This means <code>'\r\n'</code> is also supported because surrounding white space is
- implicitly ignored when parsing JSON values.
-</p>
-<p>
- Including a line terminator after the last JSON value in a file is strongly recommended
- but not required. Including a line terminator after every JSON value makes generating and
- concatenating JSON Lines files easier. If a line terminator follows the last JSON value
- in a file, it must be the last byte in the file.
-</p>
-<h3>
- <a name="conventions" class="anchor" href="#conventions" id="conventions"></a>
- Conventions
-</h3>
-<p>
- JSON Lines files may be saved with the file extension <code>.jsonl</code>.
-</p>
-<p>
- Stream compressors like <code>gzip</code> or <code>bzip2</code> are recommended for
- saving space, resulting in <code>.jsonl.gz</code> or <code>.jsonl.bz2</code> files.
-</p>
-<p>
- MIME type may be <code>application/jsonl</code>, but this is not yet standardized; any help
- writing the RFC would be greatly appreciated (see <a href="https://github.com/wardi/jsonlines/issues/19">issue</a>).
-</p>
-<p>
- Text editing programs call the first line of a text file "line 1". The first value in a
- JSON Lines file should also be called "value 1".
-</p>
+          <p>This page describes the JSON Lines text format, also called newline-delimited JSON.
+JSON Lines is a convenient format for storing structured data that may be processed
+one record at a time. It works well with unix-style text processing tools and shell
+pipelines. It’s a great format for log files. It’s also a flexible format for passing
+messages between cooperating processes.</p>
+
+<p>The JSON Lines format has three requirements:</p>
+
+<section class="requirement">
+
+  <h3 id="utf-8-encoding">1. UTF-8 Encoding</h3>
+
+  <p>JSON allows encoding Unicode strings with only ASCII escape sequences, however those
+escapes will be hard to read when viewed in a text editor. The author of the JSON Lines
+file may choose to escape characters to work with plain ASCII files.</p>
+
+  <p>Encodings other than UTF-8 are very unlikely to be valid when decoded as UTF-8 so the chance
+of <a href="https://en.wikipedia.org/wiki/Mojibake">accidentally misinterpreting characters</a>
+in JSON Lines files is low.</p>
+
+  <p>Like the JSON standard <a href="https://datatracker.ietf.org/doc/html/rfc8259#section-8.1">a byte order mark (U+FEFF) must NOT be included</a>.</p>
+
+</section>
+
+<section class="requirement">
+
+  <h3 id="each-line-is-a-valid-json-value">2. Each Line is a Valid JSON Value</h3>
+
+  <p>The most common values will be objects or arrays, but any JSON value is permitted.
+e.g. <code class="language-plaintext highlighter-rouge">null</code> is a valid value but a blank line is not.</p>
+
+  <p>See <a href="https://json.org/">json.org</a> for a definition of JSON values.</p>
+
+</section>
+
+<section class="requirement">
+
+  <h3 id="line-terminator-is-n">3. Line Terminator is <code class="language-plaintext highlighter-rouge">'\n'</code></h3>
+
+  <p>This means <code class="language-plaintext highlighter-rouge">'\r\n'</code> is also supported because surrounding white space is
+implicitly ignored when parsing JSON values.</p>
+
+  <p>Including a line terminator after the last JSON value in a file is strongly recommended
+but not required. Including a line terminator after every JSON value makes generating and
+concatenating JSON Lines files easier. If a line terminator follows the last JSON value
+in a file, it must be the last byte in the file.</p>
+
+</section>
+
+<h3 id="conventions">Conventions</h3>
+
+<p>JSON Lines files may be saved with the file extension <code class="language-plaintext highlighter-rouge">.jsonl</code>.</p>
+
+<p>Stream compressors like <code class="language-plaintext highlighter-rouge">gzip</code> or <code class="language-plaintext highlighter-rouge">bzip2</code> are recommended for
+saving space, resulting in <code class="language-plaintext highlighter-rouge">.jsonl.gz</code> or <code class="language-plaintext highlighter-rouge">.jsonl.bz2</code> files.</p>
+
+<p>MIME type may be <code class="language-plaintext highlighter-rouge">application/jsonl</code>, but this is not yet standardized; any help
+writing the RFC would be greatly appreciated (see <a href="https://github.com/wardi/jsonlines/issues/19">issue</a>).</p>
+
+<p>Text editing programs call the first line of a text file “line 1”. The first value in a
+JSON Lines file should also be called “value 1”.</p>
 </section>
         <footer>
 <a href="https://github.com/wardi/jsonlines/issues">Report a bug or make a suggestion</a> •
 Tactile theme by <a href="https://twitter.com/jasonlong">Jason Long</a> • This page is maintained by <a href="https://excess.org">Ian Ward</a>.
 <br>
-Generated by <a href="https://jekyllrb.com/">Jekyll</a> on 2026-12-05 21:42:48 UTC
+Generated by <a href="https://jekyllrb.com/">Jekyll</a> on 2026-12-05 21:58:26 UTC
 </footer>
 
     </div>

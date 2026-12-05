@@ -47,6 +47,10 @@ table {
 }
 
 /* LAYOUT STYLES */
+html {
+  overflow-y: scroll;
+}
+
 body {
   font-size: 1em;
   line-height: 1.5; 
@@ -192,6 +196,14 @@ pre code {
   padding: 0;
 }
 
+.highlighter-rouge pre.highlight {
+  background-color: #262626;
+}
+
+.highlighter-rouge pre code {
+  background-color: transparent;
+}
+
 ul, ol, dl {
   margin-bottom: 20px;
 }
@@ -257,6 +269,19 @@ h3 {
   font-weight: bold;
   margin-bottom: 8px;
 } 
+
+.requirement {
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border: 1px solid #d5d5d5;
+  border-left: 3px solid #d5000d;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.requirement p:last-child {
+  margin-bottom: 0;
+}
  
 h4 {
   font-size: 16px;
