@@ -47,6 +47,10 @@ table {
 }
 
 /* LAYOUT STYLES */
+html {
+  overflow-y: scroll;
+}
+
 body {
   font-size: 1em;
   line-height: 1.5; 
@@ -190,6 +194,14 @@ pre code {
   background-color: #303030;
   border: none;
   padding: 0;
+}
+
+.highlighter-rouge pre.highlight {
+  background-color: #262626;
+}
+
+.highlighter-rouge pre code {
+  background-color: transparent;
 }
 
 ul, ol, dl {
