@@ -2,11 +2,11 @@
   <meta charset='utf-8'>
   <meta http-equiv="X-UA-Compatible" content="chrome=1">
   <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Chivo:900">
-  <link rel="stylesheet" type="text/css" href="/stylesheets/stylesheet.css" media="screen">
-  <link rel="stylesheet" type="text/css" href="/stylesheets/pygment_trac.css" media="screen">
-  <link rel="stylesheet" type="text/css" href="/stylesheets/print.css" media="print">
+  <link rel="stylesheet" type="text/css" href="{{ '/stylesheets/stylesheet.css' | stylesheet_version | escape }}" media="screen">
+  <link rel="stylesheet" type="text/css" href="{{ '/stylesheets/pygment_trac.css' | stylesheet_version | escape }}" media="screen">
+  <link rel="stylesheet" type="text/css" href="{{ '/stylesheets/print.css' | stylesheet_version | escape }}" media="print">
   {%- for css in page.custom-css-list -%}
-  <link rel="stylesheet" type="text/css" href="{{ css }}" >
+  <link rel="stylesheet" type="text/css" href="{{ css | stylesheet_version | escape }}" >
   {% endfor %}
   <!--[if lt IE 9]>
   <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
